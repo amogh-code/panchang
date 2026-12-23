@@ -1,0 +1,7 @@
+import './ui/hero.js'
+import './ui/month.js'
+import './ui/guess.js'
+import './ui/leap.js'
+import './ui/globe.js'
+import './ui/jupiter.js'
+import './ui/check.js'

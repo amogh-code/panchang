@@ -1,0 +1,52 @@
+{
+  "title": "Panchang",
+  "words": "Sky calendar",
+  "what": [
+    "Drag the Moon and watch it decide when Diwali falls.",
+    "A panchang is the almanac behind India's festivals. This one is built from the real motion of the Sun, the Moon and the planets, worked out in your browser. It is a place to see how the calendar works, for anyone who has wondered why the dates keep moving."
+  ],
+  "pictures": [
+    { "src": "shots/diwali.jpg", "say": "The Moon catches the Sun" },
+    { "src": "shots/month.jpg", "say": "Thirty tithis, one lap" },
+    { "src": "shots/guess.jpg", "say": "You pick the day" },
+    { "src": "shots/globe.jpg", "say": "One festival, two dates" },
+    { "src": "shots/jupiter.jpg", "say": "Jupiter calls the Kumbh" },
+    { "src": "shots/check.jpg", "say": "It marks its own work" }
+  ],
+  "use": [
+    "Drag the Moon, the Sun or the Earth.",
+    "Press Find the next Diwali and watch.",
+    "Guess which day a festival falls on, then see why.",
+    "Switch the leap month off and watch Diwali drift."
+  ],
+  "built": [
+    "It starts with the orbits. The Sun comes from the VSOP87D theory and the Moon from ELP/MPP02, corrected for precession, nutation and the slowing of Earth's spin.",
+    "A tithi is the time the Moon takes to gain 12 degrees on the Sun. The engine solves for the exact instant each one starts, then finds sunrise, sunset and moonrise for your city.",
+    "Each festival is one small rule: a tithi, a part of the day, and who wins a tie. The page lays the tithi over the real days and draws the overlap, so you see the reason.",
+    "The page checks itself every time it opens. It works out 440 official festival dates again and shows the five it gets wrong in red."
+  ],
+  "stack": [
+    { "name": "Plain JavaScript modules", "why": "the whole engine, with no libraries and no build step" },
+    { "name": "Canvas", "why": "draws the sky, the Moon, the globe and the charts" },
+    { "name": "Web Worker", "why": "works out the date map of the world without freezing the page" },
+    { "name": "GitHub Pages", "why": "serves the files, with no server behind them" }
+  ],
+  "research": [
+    { "text": "892 end times from a full year of India's official almanac. Every one matches within a minute.", "source": "Rashtriya Panchang 1948 SE, Positional Astronomy Centre", "url": "https://packolkata.imd.gov.in/panchang/en/" },
+    { "text": "NASA's own positions for the Sun and Moon, 1900 to 2100. The Moon is off by a quarter of an arcsecond at worst.", "source": "JPL planetary ephemerides, DE440", "url": "https://ssd.jpl.nasa.gov/planets/eph_export.html" },
+    { "text": "The Moon's face is a map made by a spacecraft in orbit around it.", "source": "NASA Scientific Visualization Studio, CGI Moon Kit", "url": "https://svs.gsfc.nasa.gov/4720" },
+    { "text": "The years of the Haridwar Kumbh Mela, which follow Jupiter and not a fixed twelve.", "source": "Wikipedia, Kumbh Mela", "url": "https://en.wikipedia.org/wiki/Kumbh_Mela" }
+  ],
+  "limits": [
+    "Regions and temples keep different rules. This follows one common set.",
+    "Five of 440 official dates come out wrong, and the page shows which.",
+    "Four festivals settle ties the way the official lists do, so those rows are fitted, not predicted.",
+    "Eid and other festivals that wait for someone to see the Moon are not included.",
+    "It is good from 1900 to 2100, away from the polar day and night."
+  ],
+  "know": [
+    "Diwali is the evening the Moon catches the Sun in Tula.",
+    "Two cities can share one Moon and still keep two dates.",
+    "Without the leap month, Diwali would drift through summer."
+  ]
+}
