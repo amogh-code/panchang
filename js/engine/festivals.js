@@ -31,7 +31,7 @@ export const FESTIVALS = [
   L('nag', 'Nag Panchami', 'नाग पंचमी', 4, 5, 'sunrise'),
   L('rakhi', 'Raksha Bandhan', 'रक्षा बंधन', 4, 15, 'afternoon', 'rakhi', 'rakhi', { big: 1 }),
   L('janma-s', 'Janmashtami', 'जन्माष्टमी', 4, 23, 'midnight', 'second', 'second', { big: 1, tag: 'home' }),
-  L('janma-v', 'Janmashtami, Vaishnava', 'जन्माष्टमी (वैष्णव)', 4, 23, 'sunrise', 'first', 'first', { tag: 'temple' }),
+  L('janma-v', 'Janmashtami, Vaishnava', 'जन्माष्टमी (वैष्णव)', 4, 23, 'sunrise', 'first', 'first', { tag: 'temple', big: 1 }),
   L('hartalika', 'Hartalika Teej', 'हरतालिका तीज', 5, 3, 'sunrise'),
   L('ganesh', 'Ganesh Chaturthi', 'गणेश चतुर्थी', 5, 4, 'midday', 'more', 'first', { big: 1 }),
   L('rishi', 'Rishi Panchami', 'ऋषि पंचमी', 5, 5, 'midday', 'first', 'first'),

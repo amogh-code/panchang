@@ -24,7 +24,7 @@ Everything is computed in the browser. No server, no build step, no libraries, n
 | Rashtriya Panchang 1948 SE, end times over a year | 892 of 892 within 1 minute |
 | Positional Astronomy Centre, 56 Moon phases | all within 0.6 minutes |
 | NASA/JPL DE440, 1900 to 2100 | Sun within 0.07", Moon within 0.25" |
-| Rashtriya Panchang, 49 sign entries of the Sun and planets | see `test/sky.mjs` |
+| Rashtriya Panchang, 53 sign entries of the Sun and planets | all within 2.5 minutes (one more left out: it sits 23 days from any crossing) |
 | Rashtriya Panchang sunrise and sunset, four cities | within 1.5 minutes |
 
 The page runs the first two and a third of the DE440 dates again each time it is opened. The rest:
