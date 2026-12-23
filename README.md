@@ -54,3 +54,7 @@ Serve the folder with any static server, for example `npx http-server`, and open
 ## Sources
 
 VSOP87 (Bretagnon and Francou), ELP/MPP02 (Chapront and Francou), coefficients through the MIT-licensed `astronomia` package. Rashtriya Panchang, Positional Astronomy Centre, India Meteorological Department. Holiday memoranda, Department of Personnel and Training. JPL DE440 through Skyfield. Moon map: NASA Scientific Visualization Studio, Lunar Reconnaissance Orbiter. Stars: d3-celestial (BSD-3). Coastlines: Natural Earth. Type: Rozha One and Anek Latin (SIL Open Font License).
+
+## The start page
+
+`index.html` is the start page: what this is, how to use it, then Start. The project itself is `play.html` beside it. The start page is written by [`start/make.mjs`](https://github.com/amogh-code/amogh-code.github.io/tree/main/start) in the home page repo, so change it there. Links with a `?` or `#` skip straight to `play.html`.

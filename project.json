@@ -1,6 +1,7 @@
 {
   "title": "Panchang",
   "words": "Sky calendar",
+  "play": "play.html",
   "what": [
     "Drag the Moon and watch it decide when Diwali falls.",
     "A panchang is the almanac behind India's festivals. This one is built from the real motion of the Sun, the Moon and the planets, worked out in your browser. It is a place to see how the calendar works, for anyone who has wondered why the dates keep moving."

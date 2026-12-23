@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panchang: how the sky sets every festival</title>
+<meta name="description" content="Drag the Moon, spin the Earth, and see how the sky picks the date of Diwali, Holi and sixty other festivals of India. Computed from real planetary motion in your browser.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta name="theme-color" content="#141A47">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/RozhaOne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/AnekLatin-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section id="sky" aria-label="The instrument">
+  <header><p class="brand">Panchang</p></header>
+  <div class="lead">
+    <h1>Drag the Moon.</h1>
+    <p id="say" aria-live="polite">Or the Sun. Or spin the Earth. It decides when Diwali falls.</p>
+    <button id="go" class="big" data-touch type="button">Find the next Diwali</button>
+  </div>
+  <div class="wheel"><canvas id="dial" tabindex="0" role="img" aria-label="The Sun, Moon, planets and stars around Earth. Arrow keys move time."></canvas></div>
+  <div class="read">
+    <div class="date"><b id="d"></b><span><strong id="my"></strong><em id="wk"></em></span></div>
+    <div class="row">
+      <label><span class="vh">City</span><select class="city"></select></label>
+      <span class="step"><button id="yb" type="button" aria-label="Year before">‹</button><output id="yr"></output><button id="yf" type="button" aria-label="Year after">›</button></span>
+      <button id="now" type="button">Now</button>
+    </div>
+    <div id="limbs" aria-label="The five limbs of the day"></div>
+  </div>
+</section>
+
+<section id="moons">
+  <div class="head"><h2>One lap of the Moon makes thirty tithis</h2>
+    <p>Slide along. Each sunrise names its day.</p></div>
+  <div class="moonrow">
+    <div class="bigmoon"><canvas id="bigmoon" aria-hidden="true"></canvas></div>
+    <div class="tnow"><strong id="tname"></strong><b id="tlen"></b><span id="tfate"></span></div>
+    <div class="mpick"><span class="step"><button id="mb" type="button" aria-label="Month before">‹</button><output id="mname"></output><button id="mf" type="button" aria-label="Month after">›</button></span><span id="mspan"></span></div>
+  </div>
+  <canvas id="month" tabindex="0" role="img" aria-label="Thirty tithis of the lunar month with their sunrises. Arrow keys slide."></canvas>
+  <ul class="key"><li><i style="background:#E5432D"></i>Skipped, no sunrise</li><li><i style="background:#fff"></i>Twice, two sunrises</li><li>Bigger Moon, nearer and faster</li></ul>
+</section>
+
+<section id="guess">
+  <div class="head"><h2>You pick the day</h2>
+    </div>
+  <div class="chips" id="cases"></div>
+  <div class="ask"><h3 id="gq"></h3><span class="step"><button id="gb" type="button" aria-label="Year before">‹</button><output id="gy"></output><button id="gf" type="button" aria-label="Year after">›</button></span><output id="gscore" aria-label="Score"></output></div>
+  <canvas id="strip" role="img" aria-label="The sky over two or three days, with the tithi above and the part of the day that counts outlined"></canvas>
+  <div id="days"></div>
+  <p id="gwhy" aria-live="polite"></p>
+</section>
+
+<section id="leaps">
+  <div class="head"><h2>Twelve Moons fall eleven days short of a year</h2>
+    <p>A thirteenth month pays it back.</p></div>
+  <div class="switchrow"><button id="leap" class="switch" type="button" role="switch" aria-checked="true"><i></i><span>Leap month</span></button><p id="leapsay" aria-live="polite">Switch it off.</p></div>
+  <canvas id="drift" role="img" aria-label="Dates of Diwali and Holi each year from 2010 to 2045, across the seasons"></canvas>
+  <div class="combrow"><p id="lsay" aria-live="polite"></p><span class="step"><button id="lb" type="button" aria-label="Year before">‹</button><output id="ly"></output><button id="lf" type="button" aria-label="Year after">›</button></span><button id="lnext" class="line" type="button">Next leap year</button></div>
+  <canvas id="combs" role="img" aria-label="The Sun's months above, the Moon's months below"></canvas>
+</section>
+
+<section id="world">
+  <div class="head"><h2>Same Moon, two dates</h2>
+    <p>Dusk decides, and dusk sweeps round the world.</p>
+    <div class="chips" id="gfest"></div>
+    <div class="row"><span class="step"><button id="wb" type="button" aria-label="Year before">‹</button><output id="wy"></output><button id="wf" type="button" aria-label="Year after">›</button></span><label><span class="vh">City</span><select class="city"></select></label><button id="sweep" type="button">Sweep dusk again</button></div>
+    <div id="key" aria-live="polite"></div></div>
+  <canvas id="globe" tabindex="0" role="img" aria-label="A globe coloured by the date the festival falls on. Drag or use arrow keys to turn it."></canvas>
+</section>
+
+<section id="kumbh">
+  <div class="head"><h2>Jupiter calls the Kumbh Mela</h2>
+    <p>Haridwar’s fair waits for Jupiter in Kumbha, in April.</p>
+    <p class="now"><b id="jy"></b><span>Jupiter in <strong id="js"></strong></span></p>
+    <div class="jrow"><button id="jplay" class="big" data-touch type="button">Let Jupiter walk</button><label><span class="vh">Year</span><input id="jr" type="range"></label></div>
+    <p class="aside">A lap takes 11.86 years, so after 2010 came 2021.</p></div>
+  <canvas id="jupiter" role="img" aria-label="Jupiter's path through the twelve signs from 1974 to 2045, with the years of the Haridwar Kumbh Mela"></canvas>
+</section>
+
+<section id="check">
+  <div class="head"><h2>Does it match the real thing?</h2><button id="runit" class="big" data-touch type="button">Run the check again</button></div>
+  <div class="proof">
+    <div><b id="n1">…</b><h3>festival dates</h3><p>Government lists, 2015 to 2027. Tap a red one.</p></div>
+    <canvas id="marks" role="img" aria-label="Every official festival date, filled when this page gets the same day, red when it does not"></canvas>
+  </div>
+  <div class="two">
+    <div><b id="n2">…</b><h3>end times within a minute</h3><p>India’s official almanac, a full year</p><canvas id="mins" role="img" aria-label="Spread of the error in minutes"></canvas></div>
+    <div><b id="n3">…</b><h3>of the Moon’s own width, at worst</h3><p>NASA’s JPL ephemeris, 1900 to 2100</p><canvas id="arcs" role="img" aria-label="Error of the Moon and Sun in arcseconds"></canvas></div>
+  </div>
+  <p id="took"></p>
+  <details class="limits"><summary>Where it stops, and where the numbers come from</summary>
+    <ul>
+      <li>Regions and temples keep different rules. This page follows one common set.</li>
+      <li>For Mahavir Jayanti, Durga Saptami, Navami and Onam, ties are settled the way the official lists settle them. Those rows are fitted, not predicted.</li>
+      <li>Eid and Muharram wait for someone to see the Moon, so they are not here.</li>
+      <li>Good from 1900 to 2100, and only where the Sun rises and sets each day.</li>
+      <li>Distances and the Moon’s changing size are drawn larger than life. Angles are true.</li>
+      <li>Festival dates: holiday lists of the Department of Personnel and Training. End times: Rashtriya Panchang 1948 SE. Positions: JPL DE440, where full height on the chart is half an arcsecond each way. All typed in or computed outside this page.</li>
+      <li>Moon map from NASA’s Lunar Reconnaissance Orbiter. Stars from d3-celestial. Coasts from Natural Earth.</li>
+    </ul></details>
+</section>
+</main>
+<footer>
+  <now-you-know>
+    <p>Diwali is the evening the Moon catches the Sun in Tula.</p>
+    <p>Two cities can share one Moon and still keep two dates.</p>
+    <p>Without the leap month, Diwali would drift through summer.</p>
+  </now-you-know>
+  <p class="more"><a href="https://amogh-code.github.io/about/?panchang">How it was built</a> <a href="https://github.com/amogh-code/panchang">Code</a></p>
+</footer>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
